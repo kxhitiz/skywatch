@@ -54,6 +54,8 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "rspec-rails"
+  gem "capybara"
+  gem "selenium-webdriver"
 end
 
 group :development do
