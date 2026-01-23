@@ -7,10 +7,11 @@ RSpec.describe "Forecast Search", type: :system do
       fill_in "location", with: "Denver, CO"
       click_button "Get Forecast"
 
-      expect(page).to have_content("Current Weather for Denver, CO")
-      expect(page).to have_content("Temperature:")
-      expect(page).to have_content("Humidity:")
-      expect(page).to have_content("Conditions:")
+      expect(page).to have_content("Forecast for Denver, CO")
+      expect(page).to have_content("ZIP")
+      expect(page).to have_content("High")
+      expect(page).to have_content("Low")
+      expect(page).to have_link("Back", href: forecasts_path)
     end
   end
 end
