@@ -1,10 +1,6 @@
 module Forecasts
-  class GetForecastService
+  class GetForecastService < ApplicationService
     attr_reader :location
-
-    def self.call(location:)
-      new(location:).call
-    end
 
     def initialize(location:)
       @location = location

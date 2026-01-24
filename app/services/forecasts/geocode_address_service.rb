@@ -1,10 +1,6 @@
 module Forecasts
-  class GeocodeAddressService
+  class GeocodeAddressService < ApplicationService
     SUPPORTED_COUNTRIES = ["us"].freeze
-
-    def self.call(location:)
-      new(location:).call
-    end
 
     def initialize(location:)
       @location = location
