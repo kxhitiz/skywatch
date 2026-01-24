@@ -111,3 +111,4 @@ bundle exec rspec
 - Extended forecast (7-day)
 - Notification alerts for severe weather via SMS
 - Ability to share forecasts via social media
+- Northern lights (aurora borealis) alerts and visibility tracking
