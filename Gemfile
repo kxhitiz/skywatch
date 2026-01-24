@@ -40,6 +40,9 @@ gem "thruster", require: false
 # Tailwind CSS framework integration for Rails
 gem "tailwindcss-rails"
 
+# Geocoding
+gem "geocoder"
+
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 
@@ -56,6 +59,7 @@ group :development, :test do
   gem "rspec-rails"
   gem "capybara"
   gem "selenium-webdriver"
+  gem "webmock"
 end
 
 group :development do
