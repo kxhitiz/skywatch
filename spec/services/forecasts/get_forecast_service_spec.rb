@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe GetForecastService do
+RSpec.describe Forecasts::GetForecastService do
   describe ".call" do
     before { Rails.cache.clear }
 
@@ -9,10 +9,10 @@ RSpec.describe GetForecastService do
         geo_data = { zip_code: "80021", lat: 39.7392, lon: -104.9903 }
         weather_data = { temperature: 72, high: 78, low: 65, condition: "Clear sky" }
 
-        allow(GeocodeAddressService).to receive(:call)
+        allow(Forecasts::GeocodeAddressService).to receive(:call)
           .with(location: "4631 Kipling Pl")
           .and_return(geo_data)
-        allow(FetchWeatherService).to receive(:call)
+        allow(Forecasts::FetchWeatherService).to receive(:call)
           .with(lat: 39.7392, lon: -104.9903)
           .and_return(weather_data)
 
@@ -30,8 +30,8 @@ RSpec.describe GetForecastService do
         geo_data = { zip_code: "80021", lat: 39.7392, lon: -104.9903 }
         weather_data = { temperature: 72, high: 78, low: 65, condition: "Clear sky" }
 
-        allow(GeocodeAddressService).to receive(:call).and_return(geo_data)
-        allow(FetchWeatherService).to receive(:call).and_return(weather_data)
+        allow(Forecasts::GeocodeAddressService).to receive(:call).and_return(geo_data)
+        allow(Forecasts::FetchWeatherService).to receive(:call).and_return(weather_data)
 
         result = described_class.call(location: "4631 Kipling Pl")
 
@@ -41,7 +41,7 @@ RSpec.describe GetForecastService do
 
     context "when geocoding fails" do
       it "returns an error result" do
-        allow(GeocodeAddressService).to receive(:call)
+        allow(Forecasts::GeocodeAddressService).to receive(:call)
           .with(location: "Invalid Location")
           .and_return(nil)
 
@@ -56,7 +56,7 @@ RSpec.describe GetForecastService do
       it "returns an error result" do
         geo_data = { zip_code: nil, lat: 39.7392, lon: -104.9903 }
 
-        allow(GeocodeAddressService).to receive(:call)
+        allow(Forecasts::GeocodeAddressService).to receive(:call)
           .with(location: "Denver, CO")
           .and_return(geo_data)
 
@@ -71,8 +71,8 @@ RSpec.describe GetForecastService do
       it "returns an error result" do
         geo_data = { zip_code: "80021", lat: 39.7392, lon: -104.9903 }
 
-        allow(GeocodeAddressService).to receive(:call).and_return(geo_data)
-        allow(FetchWeatherService).to receive(:call).and_return(nil)
+        allow(Forecasts::GeocodeAddressService).to receive(:call).and_return(geo_data)
+        allow(Forecasts::FetchWeatherService).to receive(:call).and_return(nil)
 
         result = described_class.call(location: "4631 Kipling Pl")
 
@@ -86,8 +86,8 @@ RSpec.describe GetForecastService do
         geo_data = { zip_code: "80021", lat: 39.7392, lon: -104.9903 }
         weather_data = { temperature: 72, high: 78, low: 65, condition: "Clear sky" }
 
-        allow(GeocodeAddressService).to receive(:call).and_return(geo_data)
-        allow(FetchWeatherService).to receive(:call).and_return(weather_data)
+        allow(Forecasts::GeocodeAddressService).to receive(:call).and_return(geo_data)
+        allow(Forecasts::FetchWeatherService).to receive(:call).and_return(weather_data)
 
         described_class.call(location: "80021")
         result = described_class.call(location: "80021")
@@ -95,17 +95,17 @@ RSpec.describe GetForecastService do
         expect(result).to be_cached
       end
 
-      it "does not call FetchWeatherService on subsequent requests" do
+      it "does not call Forecasts::FetchWeatherService on subsequent requests" do
         geo_data = { zip_code: "80021", lat: 39.7392, lon: -104.9903 }
         weather_data = { temperature: 72, high: 78, low: 65, condition: "Clear sky" }
 
-        allow(GeocodeAddressService).to receive(:call).and_return(geo_data)
-        allow(FetchWeatherService).to receive(:call).and_return(weather_data)
+        allow(Forecasts::GeocodeAddressService).to receive(:call).and_return(geo_data)
+        allow(Forecasts::FetchWeatherService).to receive(:call).and_return(weather_data)
 
         described_class.call(location: "4631 Kipling Pl")
         described_class.call(location: "4631 Kipling Pl")
 
-        expect(FetchWeatherService).to have_received(:call).once
+        expect(Forecasts::FetchWeatherService).to have_received(:call).once
       end
     end
 
@@ -114,14 +114,14 @@ RSpec.describe GetForecastService do
         geo_data = { zip_code: "80021", lat: 39.7392, lon: -104.9903 }
         weather_data = { temperature: 72, high: 78, low: 65, condition: "Clear sky" }
 
-        allow(GeocodeAddressService).to receive(:call).and_return(geo_data)
-        allow(FetchWeatherService).to receive(:call).and_return(weather_data)
+        allow(Forecasts::GeocodeAddressService).to receive(:call).and_return(geo_data)
+        allow(Forecasts::FetchWeatherService).to receive(:call).and_return(weather_data)
 
         described_class.call(location: "4631 Kipling Pl")
         result = described_class.call(location: "Downtown 4631 Kipling Pl")
 
         expect(result).to be_cached
-        expect(FetchWeatherService).to have_received(:call).once
+        expect(Forecasts::FetchWeatherService).to have_received(:call).once
       end
     end
   end

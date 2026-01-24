@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe FetchWeatherService do
+RSpec.describe Forecasts::FetchWeatherService do
   describe ".call" do
     context "when the API returns a successful response" do
       it "returns the weather forecast for a given zip code" do
@@ -25,7 +25,7 @@ RSpec.describe FetchWeatherService do
         stub_request(:get, /api.openweathermap.org\/data\/3\.0\/onecall/).
           to_return(status: 200, body: api_response.to_json, headers: {})
 
-        result = FetchWeatherService.call(lat: 30, lon: -104)
+        result = Forecasts::FetchWeatherService.call(lat: 30, lon: -104)
 
         expect(result).to eq({
           temperature: 29.55,
@@ -41,7 +41,7 @@ RSpec.describe FetchWeatherService do
         stub_request(:get, /api.openweathermap.org\/data\/3\.0\/onecall/).
           to_return(status: 500, body: "", headers: {})
 
-        result = FetchWeatherService.call(lat: 30, lon: -104)
+        result = Forecasts::FetchWeatherService.call(lat: 30, lon: -104)
 
         expect(result).to be_nil
       end

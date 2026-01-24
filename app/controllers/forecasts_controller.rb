@@ -3,7 +3,6 @@ class ForecastsController < ApplicationController
 
   def show
     @location = params[:location]
-
-    @service = GetForecastService.new(location: @location).call
+    @service = Forecasts::GetForecastService.call(location: @location)
   end
 end

@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe GeocodeAddressService do
+RSpec.describe Forecasts::GeocodeAddressService do
   describe ".call" do
     context "when Geocoder returns results" do
       it "returns the zip code for a given location" do
@@ -11,7 +11,7 @@ RSpec.describe GeocodeAddressService do
         )
         allow(Geocoder).to receive(:search).and_return([geocoder_result])
 
-        result = GeocodeAddressService.call(location: "Denver, CO")
+        result = Forecasts::GeocodeAddressService.call(location: "Denver, CO")
 
         expect(result).to eq({ zip_code: "80202", lat: 39.7392, lon: -104.9849 })
       end
@@ -21,7 +21,7 @@ RSpec.describe GeocodeAddressService do
       it "returns nil" do
         allow(Geocoder).to receive(:search).and_return([])
 
-        result = GeocodeAddressService.call(location: "Unknown Place")
+        result = Forecasts::GeocodeAddressService.call(location: "Unknown Place")
 
         expect(result).to be_nil
       end
