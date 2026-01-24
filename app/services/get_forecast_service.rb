@@ -10,21 +10,22 @@ class GetForecastService
   end
 
   def call
-    zip_code = GeocodeAddressService.call(location:)[:zip_code]
+    geo_data = GeocodeAddressService.call(location:)
+    zip_code = geo_data&.dig(:zip_code)
 
     return error_result("Could not find location") unless zip_code
 
     cached = true
     forecast_data = Rails.cache.fetch(cache_key(zip_code), expires_in: 30.minutes) do
       cached = false
-      FetchWeatherService.call(zip_code:)
+      FetchWeatherService.call(lat: geo_data[:lat], lon: geo_data[:lon])
     end
 
     return error_result("Could not fetch forecast") unless forecast_data
 
     build_result(forecast_data, zip_code, cached)
   end
-  
+
   private
 
   def build_result(forecast_data, zip_code, cached)
@@ -34,7 +35,7 @@ class GetForecastService
       high: forecast_data[:high],
       low: forecast_data[:low],
       condition: forecast_data[:condition],
-      zip_code: zip_code,
+      zip_code:,
       cached:,
     )
   end

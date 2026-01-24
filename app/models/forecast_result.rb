@@ -1,5 +1,6 @@
 class ForecastResult
-  attr_reader :error_message, :temperature, :high, :low, :condition, :zip_code, :success, :cached
+  attr_reader :error_message, :temperature, :high, :low, :condition, :zip_code,
+              :success, :cached
 
   def initialize(
     error_message: nil,

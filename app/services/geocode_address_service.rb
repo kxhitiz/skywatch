@@ -1,4 +1,6 @@
 class GeocodeAddressService
+  SUPPORTED_COUNTRIES = ["us"].freeze
+
   def self.call(location:)
     new(location:).call
   end
@@ -8,6 +10,22 @@ class GeocodeAddressService
   end
 
   def call
-    { zip_code: "80021" }
+    result = Geocoder.search(location, params: { countrycodes: SUPPORTED_COUNTRIES.join(",") }).first
+
+    return nil unless result
+
+    {
+      zip_code: result.postal_code,
+      lat: result.latitude,
+      lon: result.longitude,
+    }
+
+  rescue Geocoder::Error => e
+    Rails.logger.error("Geocoding error: #{e.message}")
+    nil
   end
+
+  private
+
+  attr_reader :location
 end
