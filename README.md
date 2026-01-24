@@ -25,21 +25,27 @@ A weather forecasting application built with Ruby on Rails that retrieves and di
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                     GetForecastService                          │
+│              Forecasts::GetForecastService                      │
 │              (orchestrates geocoding + weather fetch)           │
 │                    (manages caching by ZIP)                     │
 └─────────────────────────────────────────────────────────────────┘
                     │                       │
                     ▼                       ▼
 ┌───────────────────────────┐   ┌───────────────────────────────┐
-│   GeocodeAddressService   │   │     FetchWeatherService       │
-│  (address → zip/lat/lon)  │   │   (lat/lon → weather data)    │
-│     uses Geocoder gem     │   │   uses OpenWeatherMap API     │
+│ Forecasts::               │   │ Forecasts::                   │
+│ GeocodeAddressService     │   │ FetchWeatherService           │
+│ (address → zip/lat/lon)   │   │ (lat/lon → weather data)      │
 └───────────────────────────┘   └───────────────────────────────┘
-                    │                       │
-                    ▼                       ▼
+            │                               │
+            ▼                               ▼
 ┌───────────────────────────┐   ┌───────────────────────────────┐
-│   Nominatim (OSM) API     │   │     OpenWeatherMap API        │
+│   Geocoder gem            │   │   OpenWeatherClient           │
+│                           │   │   (lib/open_weather_client.rb)│
+└───────────────────────────┘   └───────────────────────────────┘
+            │                               │
+            ▼                               ▼
+┌───────────────────────────┐   ┌───────────────────────────────┐
+│   Nominatim API           │   │   OpenWeatherMap API          │
 └───────────────────────────┘   └───────────────────────────────┘
 ```
 
@@ -47,7 +53,7 @@ A weather forecasting application built with Ruby on Rails that retrieves and di
 
 ### Requirements
 
-- Ruby 3.4.x
+- Ruby 3.4.8
 - Rails 8.x
 
 ### Installation
@@ -79,6 +85,17 @@ openweathermap:
 bin/dev
 ```
 
+This starts both the Rails server and Tailwind CSS watcher.
+
+To run them separately:
+```bash
+# Terminal 1: Rails server
+bin/rails server
+
+# Terminal 2: Tailwind watcher
+bin/rails tailwindcss:watch
+```
+
 Visit `http://localhost:3000`
 
 ### Running Tests
@@ -90,5 +107,5 @@ bundle exec rspec
 ## Future Improvements
 
 - Extended forecast (7-day)
-- Multiple weather providers with fallback
-- Rate limiting for API calls
+- Notification alerts for severe weather via SMS
+- Ability to share forecasts via social media

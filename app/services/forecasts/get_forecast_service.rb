@@ -10,6 +10,7 @@ module Forecasts
       geo_data = GeocodeAddressService.call(location:)
       zip_code = geo_data&.dig(:zip_code)
 
+      # Currently only addressable locations with zip codes are supported
       return error_result("Could not find location") unless zip_code
 
       cached = true
