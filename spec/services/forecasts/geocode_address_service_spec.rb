@@ -5,8 +5,8 @@ RSpec.describe Forecasts::GeocodeAddressService do
     context "when Geocoder returns results" do
       it "returns the zip code for a given location" do
         geocoder_result = double(
-          postal_code: "80202", 
-          latitude: 39.7392, 
+          postal_code: "80202",
+          latitude: 39.7392,
           longitude: -104.9849,
         )
         allow(Geocoder).to receive(:search).and_return([geocoder_result])
